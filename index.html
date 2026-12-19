@@ -1,22 +1,10 @@
 <!DOCTYPE html>
-<!--
-  MAINTENANCE GUIDE (read me first)
-  All editable content lives in ONE place: the `DATA` object at the top of the <script> at the bottom of this file.
-    DATA.person         name, headline, intro, email (empty = hidden)
-    DATA.socialLinks    GitHub / LinkedIn (primary) and VSCO (primary:false = footer only)
-    DATA.projects       add an object to add a project (first featured:true one becomes the large card)
-    DATA.skills         groups of skills; `level` is optional text such as "Intermediate"
-    DATA.learningItems  what you are exploring now
-    DATA.certifications / DATA.achievements   empty arrays hide those sections automatically
-  Static text (About, Education) is plain HTML further down, marked with "UPDATE HERE" comments.
-  Print/resume styling is the @media print block in the <style> tag.
--->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vilohit Pandey | AIML student and developer</title>
-<meta name="description" content="Portfolio of Vilohit Pandey, a first-year B.Tech AIML student at PES University, Bengaluru, who enjoys turning ideas into useful projects with Python.">
+<title>Vilohit Pandey | Home</title>
+<meta name="description" content="Vilohit Pandey is a first-year AIML student at PES University, Bengaluru, exploring programming through Python, NumPy and personal projects.">
 <meta name="theme-color" content="#0B1220">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Vilohit Pandey | Portfolio">
@@ -25,419 +13,81 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
-<style>
-:root{
-  --bg:#0B1220; --bg2:#111C2E; --card:#142238; --line:rgba(148,163,184,.16);
-  --acc:#22D3EE; --acc2:#67E8F9; --text:#F1F5F9; --muted:#94A3B8;
-  --font-head:"Sora",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --r:14px; --gap:24px; --ease:cubic-bezier(.2,.7,.2,1);
-}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--bg)}
-body{font:400 1rem/1.7 var(--font-body);color:var(--text);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1040px,100% - 48px);margin-inline:auto}
-.skip{position:absolute;left:12px;top:-60px;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:100;font-weight:600}
-.skip:focus{top:12px}
-h1,h2,h3{font-family:var(--font-head);line-height:1.15;letter-spacing:-.02em}
-h2{font-size:clamp(1.6rem,3.4vw,2.1rem);font-weight:600}
-h3{font-size:1.1rem;font-weight:600}
-p{color:var(--muted)}
-section{padding:96px 0}
-.alt{background:var(--bg2)}
-.sec-head{margin-bottom:40px;padding-left:16px;border-left:3px solid var(--acc)}
-.sec-head p{margin-top:6px}
-
-/* Navigation: floating pill */
-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;max-width:calc(100vw - 20px);background:rgba(17,28,46,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:5px}
-nav ul{display:flex;gap:2px;list-style:none;padding:0;overflow-x:auto;scrollbar-width:none}
-nav ul::-webkit-scrollbar{display:none}
-nav a{display:block;padding:7px 15px;border-radius:999px;font-size:.875rem;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .25s,background .25s}
-nav a:hover{color:var(--text)}
-nav a[aria-current="true"]{color:var(--bg);background:var(--acc)}
-
-/* Buttons and links */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-family:inherit;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s}
-.btn:hover{border-color:var(--acc);color:var(--acc2);transform:translateY(-2px)}
-.btn.primary{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-.btn.primary:hover{background:var(--acc2);color:var(--bg)}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-
-/* Hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;position:relative;background:radial-gradient(circle at 1px 1px,rgba(148,163,184,.13) 1px,transparent 0) 0 0/28px 28px}
-.hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:48px}
-.hero-text{max-width:640px}
-.hero-text>*{animation:rise .8s var(--ease) both}
-.hero-text>:nth-child(2){animation-delay:.1s}.hero-text>:nth-child(3){animation-delay:.2s}.hero-text>:nth-child(4){animation-delay:.3s}.hero-text>:nth-child(5){animation-delay:.4s}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
-.hello{color:var(--acc);font-weight:500;margin-bottom:10px}
-.hero h1{font-size:clamp(2.6rem,7.5vw,4.8rem);font-weight:700}
-.hero .headline{font-family:var(--font-head);font-size:clamp(1.3rem,3vw,1.9rem);color:var(--acc2);margin:14px 0 18px;font-weight:500}
-.hero .intro{font-size:1.1rem;max-width:520px;margin-bottom:30px}
-.hero .row+.row{margin-top:14px}
-.sl{color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .25s,border-color .25s}
-.sl:hover{color:var(--acc2);border-color:var(--acc)}
-.sl-row{display:flex;align-items:center;gap:22px;margin-top:22px}
-.download-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:var(--muted);opacity:.78;transition:color .25s,opacity .25s,transform .25s}
-.download-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.download-icon:hover{color:var(--acc2);opacity:1;transform:translateY(-1px)}
-/* Optional portrait: see the commented block in the hero HTML */
-.portrait{flex:0 0 260px}.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);border:1px solid var(--line)}
-.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:22px;height:36px;border:2px solid var(--line);border-radius:12px}
-.scroll::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--acc);animation:wheel 1.8s ease-in-out infinite}
-@keyframes wheel{50%{transform:translateY(9px);opacity:.3}}
-
-/* About */
-.about{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
-.about p+p{margin-top:16px}
-.about p{font-size:1.05rem}
-.enjoy{list-style:none;padding:0;display:grid;gap:10px;align-content:start}
-.enjoy li{padding:14px 18px;background:var(--card);border-radius:var(--r);border:1px solid var(--line);font-weight:500}
-
-/* Projects */
-.project{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),border-color .3s}
-.project:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.45)}
-.project img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.pbody{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}
-.pbody p{font-size:.98rem}
-.badge{display:inline-block;font-size:.78rem;font-weight:600;color:var(--acc2);border:1px solid rgba(103,232,249,.35);padding:2px 10px;border-radius:999px;margin-right:6px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
-.tags li{font-size:.82rem;padding:3px 12px;background:rgba(34,211,238,.1);color:var(--acc2);border-radius:999px}
-.featured{display:grid;grid-template-columns:1.1fr 1fr}
-.featured .pbody{padding:34px;justify-content:center}
-.featured h3{font-size:1.6rem}
-.life{display:grid;grid-template-columns:repeat(18,1fr);grid-template-rows:repeat(10,1fr);gap:4px;padding:26px;background:var(--bg2);align-content:center;min-height:260px}
-.life i{border-radius:3px;background:rgba(148,163,184,.1);transition:background .5s,box-shadow .5s}
-.life i.on{background:var(--acc);box-shadow:0 0 8px rgba(34,211,238,.35)}
-.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:var(--gap);margin-top:var(--gap)}
-.note{margin-top:22px;font-size:.95rem}
-.plinks{margin-top:auto;padding-top:6px}
-
-/* Skills, learning, education, lists */
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--gap)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
-.panel h3{margin-bottom:14px}
-.panel ul{list-style:none;padding:0}
-.panel li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-weight:500}
-.panel li:first-child{border-top:0}
-.panel em{font-style:normal;color:var(--muted);font-weight:400}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:10px}
-.edu{border-left:3px solid var(--acc);padding-left:22px}
-.edu h3{font-size:1.4rem}.edu p{margin-top:4px}
-.entry{padding:18px 0;border-top:1px solid var(--line)}
-.entry:first-child{border-top:0}.entry p{font-size:.95rem}
-.entry a{color:var(--acc2);font-size:.95rem}
-
-/* Contact and footer */
-.contact{text-align:center}
-.contact .sec-head{border:0;padding:0}
-.contact .row{justify-content:center;margin-top:28px}
-footer{border-top:1px solid var(--line);padding:26px 0;font-size:.9rem;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer a:hover{color:var(--acc2)}
-
-/* Scroll reveal: only hidden when JS is running, so no-JS visitors see everything */
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.js .reveal.in{opacity:1;transform:none}
-
-@media(max-width:760px){
-  section{padding:72px 0}
-  .about,.featured{grid-template-columns:1fr}
-  .hero .wrap{flex-direction:column;align-items:flex-start}
-  .portrait{flex-basis:auto;max-width:220px}
-  .life{min-height:0;padding:18px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .reveal{opacity:1;transform:none}
-}
-
-/* ===== UPDATE HERE: PRINTABLE RESUME =====
-   "Download Resume" calls window.print(). This block turns the page into a plain, one-column resume.
-   To hide something when printing, add its selector to the display:none list.
-   To show extra detail only on paper, give it class "print-only" (hidden on screen, visible in print). */
-.print-only{display:none}
-@media print{
-  @page{margin:16mm}
-  *{animation:none!important;transition:none!important;box-shadow:none!important}
-  html,body{background:#fff!important;color:#000!important;font-size:10.5pt;line-height:1.45}
-  nav,.scroll,.life,.btn,.skip,#contact,footer,.hero .row,.portrait,noscript{display:none!important}
-  .print-only{display:block}
-  .reveal,.js .reveal{opacity:1!important;transform:none!important}
-  section,.hero{padding:12px 0!important;min-height:0;background:none!important}
-  .hero .wrap{display:block}
-  .hero h1{font-size:26pt}
-  .hero .headline,.hello{display:none}
-  h1,h2,h3,.hero .intro,p,li,em,a{color:#000!important}
-  h2{font-size:13pt;border-bottom:1px solid #000;padding-bottom:3px;margin-bottom:8px}
-  h2,h3{break-after:avoid}
-  .project,.panel,.entry,.edu{break-inside:avoid;background:none;border:0;border-radius:0;padding:0;margin-bottom:8px;display:block}
-  .sec-head{border:0;padding:0;margin-bottom:8px}.sec-head p{display:none}
-  .pbody{padding:0}.featured .pbody{padding:0}
-  .about,.cols,.more{display:block}
-  .enjoy{display:none}
-  .tags li{background:none;border:1px solid #666;color:#000;padding:0 8px}
-  .sl-row{margin-top:6px}.sl{border:0}
-  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
-}
-</style>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<nav aria-label="Main">
-  <ul>
-    <li><a href="#top">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
+<nav aria-label="Main"><ul><li><a href="index.html" aria-current="true">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="certificates.html">Certificates</a></li></ul></nav>
 <main id="main">
-<!-- UPDATE HERE: PERSONAL INFORMATION (name, headline and intro are set from DATA.person in the script) -->
 <header class="hero" id="top">
   <div class="wrap">
     <div class="hero-text">
       <p class="hello">Hi, I'm</p>
       <h1 data-bind="name">Vilohit Pandey</h1>
+      <div class="nm-base" aria-hidden="true"></div>
       <p class="headline" data-bind="headline">Learning. Experimenting. Creating.</p>
       <p class="intro" data-bind="intro">First-year AIML student exploring the world of technology.</p>
       <div class="row">
-        <a class="btn primary" href="#projects">Explore projects</a>
+        <a class="btn primary" href="projects.html">Explore projects</a>
       </div>
       <div class="sl-row" data-social="primary"></div>
     </div>
+    <aside class="hero-visual" aria-label="A snapshot of my development interests">
+      <div class="visual-top"><span class="window-dots"><i></i><i></i><i></i></span><span>currently.txt</span><span class="visual-index">01 / 03</span></div>
+      <div class="visual-content">
+        <p class="code-muted">// a little about what I do</p>
+        <p class="code-line"><span class="code-purple">const</span> <span class="code-blue">developer</span> = {</p>
+        <p class="code-indent"><span class="code-cyan">focus</span>: <span class="code-green">"AIML"</span>,</p>
+        <p class="code-indent"><span class="code-cyan">tools</span>: [<span class="code-green">"Python"</span>, <span class="code-green">"NumPy"</span>],</p>
+        <p class="code-indent"><span class="code-cyan">mindset</span>: <span class="code-green">"learn by making"</span></p>
+        <p class="code-line">};</p>
+        <div class="visual-divider"></div>
+        <div class="visual-bottom"><span><i class="status-dot"></i> Exploring and building</span><span class="visual-bracket">{ }</span></div>
+      </div>
+      <div class="float-chip chip-one"><span class="chip-mark">⌘</span> Python</div>
+      <div class="float-chip chip-two"><span class="chip-mark">▦</span> NumPy</div>
+    </aside>
     <!-- OPTIONAL PHOTO: to show a professional photo, delete these comment markers, add the image file next to
          index.html and set src and alt. The layout already makes room for it.
     <figure class="portrait"><img src="photo.jpg" alt="Portrait of Vilohit Pandey" width="520" height="650"></figure>
     -->
   </div>
-  <a class="scroll" href="#about" aria-label="Scroll to About section"></a>
+  <a class="scroll" href="#home-projects" aria-label="Scroll to About section"></a>
 </header>
+<section id="home-projects" class="alt"><div class="wrap">
+  <div class="sec-head reveal"><h2>Starred projects</h2><p>A few highlights. <a class="sl" href="projects.html">See all projects</a></p></div>
+  <div class="more" id="home-out"></div>
+</div></section>
 
-<!-- UPDATE HERE: ABOUT TEXT -->
-<section id="about" class="alt" aria-labelledby="about-h">
-  <div class="wrap about reveal">
-    <div>
-      <div class="sec-head"><h2 id="about-h">About me</h2></div>
-      <p>I enjoy coding because I enjoy creating things. My favourite part is the moment an idea turns into something real that works and is actually useful.</p>
-      <p>I'm a first-year B.Tech student in Artificial Intelligence and Machine Learning at PES University in Bengaluru. I'm exploring programming and technology, building projects, and picking up new tools as I go.</p>
-    </div>
-    <ul class="enjoy" aria-label="What I enjoy">
-      <li>Creating things through code</li>
-      <li>Turning ideas into useful projects</li>
-      <li>Learning through experimentation</li>
-      <li>Exploring technology</li>
-    </ul>
+<section id="home-certs-sec"><div class="wrap">
+  <div class="sec-head reveal"><h2>Certificates</h2><p>Starred certificates. <a class="sl" href="certificates.html">See all certificates</a></p></div>
+  <div class="more" id="home-certs"></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sec-head reveal"><h2>At a glance</h2><p>A short summary. <a class="sl" href="about.html">Full about page</a></p></div>
+  <div class="cols">
+    <div class="panel reveal"><h3>About</h3><p>First-year B.Tech AIML student at PES University, Bengaluru, building projects and picking up new tools as I go.</p></div>
+    <div class="panel reveal"><h3>Skills</h3><div id="home-skills"></div></div>
+    <div class="panel reveal"><h3>Education</h3><p><strong>PES University</strong>, RR Campus, Bengaluru</p><p>B.Tech in AIML, first year</p></div>
+    <div class="panel reveal"><h3>Hobbies</h3><p id="home-hobbies"></p></div>
   </div>
-</section>
+</div></section>
 
-<!-- UPDATE HERE: PROJECTS (data lives in DATA.projects) -->
-<section id="projects" aria-labelledby="projects-h">
-  <div class="wrap">
-    <div class="sec-head reveal"><h2 id="projects-h">Projects</h2><p>Things I've built.</p></div>
-    <div id="projects-out"><noscript><p>Projects need JavaScript. See them on <a class="sl" href="https://github.com/Vodh">GitHub</a>.</p></noscript></div>
-  </div>
-</section>
-
-<!-- UPDATE HERE: SKILLS and CURRENTLY LEARNING (data lives in DATA.skills and DATA.learningItems) -->
-<section id="skills" class="alt" aria-labelledby="skills-h">
-  <div class="wrap">
-    <div class="sec-head reveal"><h2 id="skills-h">Skills</h2><p>What I work with, and what I'm learning next.</p></div>
-    <div class="cols" id="skills-out"></div>
-  </div>
-</section>
-
-<!-- UPDATE HERE: EDUCATION -->
-<section id="education" aria-labelledby="edu-h">
-  <div class="wrap reveal">
-    <div class="sec-head"><h2 id="edu-h">Education</h2></div>
-    <div class="edu">
-      <h3>PES University</h3>
-      <p>RR Campus, Bengaluru, India</p>
-      <p>B.Tech in Artificial Intelligence and Machine Learning, First Year</p>
-    </div>
-  </div>
-</section>
-
-<!-- UPDATE HERE: CERTIFICATIONS (hidden while DATA.certifications is empty) -->
-<section id="certifications" class="alt" aria-labelledby="cert-h" hidden>
-  <div class="wrap"><div class="sec-head reveal"><h2 id="cert-h">Certifications</h2></div><div id="cert-out"></div></div>
-</section>
-
-<!-- UPDATE HERE: ACHIEVEMENTS (hidden while DATA.achievements is empty) -->
-<section id="achievements" aria-labelledby="ach-h" hidden>
-  <div class="wrap"><div class="sec-head reveal"><h2 id="ach-h">Achievements</h2></div><div id="ach-out"></div></div>
-</section>
-
-<!-- UPDATE HERE: SOCIAL LINKS and EMAIL (data lives in DATA.socialLinks and DATA.person.email) -->
-<section id="contact" class="alt contact" aria-labelledby="contact-h">
-  <div class="wrap reveal">
-    <div class="sec-head"><h2 id="contact-h">Get in touch</h2><p>The best way to reach me is through GitHub or LinkedIn.</p></div>
-    <div class="row" data-social="big"></div>
-    <noscript><p class="note"><a class="sl" href="https://github.com/Vodh">GitHub</a> &nbsp; <a class="sl" href="https://www.linkedin.com/in/vilohit-pandey-44744143b/">LinkedIn</a></p></noscript>
-  </div>
-</section>
+<section id="home-contact" class="contact"><div class="wrap reveal">
+  <div class="sec-head"><h2>Get in touch</h2><p>The best way to reach me is through GitHub or LinkedIn.</p></div>
+  <div class="row" data-social="big"></div>
+</div></section>
 </main>
-
 <footer>
   <div class="wrap">
     <span>&copy; <span id="year">2026</span> <span data-bind="name">Vilohit Pandey</span></span>
     <span data-social="subtle"></span>
   </div>
 </footer>
-
-<!-- Print resume extra: text shown only on paper. Edit freely. -->
-<div class="wrap print-only"><p>Printed from this portfolio website.</p></div>
-
-<script>
-/* ===== DATA: edit content here. Rendering code is further below. ===== */
-const DATA = {
-  /* UPDATE HERE: PERSONAL INFORMATION */
-  person: {
-    name: "Vilohit Pandey",
-    headline: "Learning. Experimenting. Creating.",
-    intro: "First-year AIML student exploring the world of technology.",
-    email: "" // add an address here (e.g. "name@example.com") and a button appears in Contact
-  },
-  /* UPDATE HERE: SOCIAL LINKS (primary:true = prominent, false = subtle footer link) */
-  socialLinks: [
-    { label: "GitHub",   url: "https://github.com/Vodh", primary: true },
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/vilohit-pandey-44744143b/", primary: true },
-    { label: "VSCO",     url: "https://vsco.co/vilohitp/gallery", primary: false }
-  ],
-  /* UPDATE HERE: PROJECTS
-     Fields: title, description, tech[], github, demo (optional), featured, status ("Completed" / "Ongoing" / ""), image (optional path),
-     visual ("life" shows the animated grid instead of an image). */
-  projects: [
-    {
-      title: "Conway's Game of Life",
-      description: "A Python implementation of Conway's Game of Life, a cellular automaton where simple rules produce complex patterns and behaviour. Developed independently.",
-      tech: ["Python", "NumPy"],
-      github: "https://github.com/Vodh/numpy-conways-game-of-life",
-      demo: "",
-      featured: true,
-      status: "", // set to "Completed" or "Ongoing" when you decide
-      image: "",
-      visual: "life"
-    }
-  ],
-  /* UPDATE HERE: SKILLS (level is optional) */
-  skills: [
-    { group: "Languages", items: [{ name: "Python", level: "Intermediate" }, { name: "C", level: "Basic" }] },
-    { group: "Libraries", items: [{ name: "NumPy" }] }
-  ],
-  learningItems: [
-    { name: "Matplotlib", note: "Getting started" }
-  ],
-  /* UPDATE HERE: CERTIFICATIONS  { name, issuer, date, url, image } */
-  certifications: [],
-  /* UPDATE HERE: ACHIEVEMENTS    { title, description, date, link } */
-  achievements: []
-};
-
-/* ===== RENDERING: usually no edits needed below ===== */
-(function () {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.documentElement.classList.add("js");
-
-  const ext = (url, text, cls = "sl", label = "") =>
-    `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label || text)} (opens in a new tab)">${esc(text)}</a>`;
-
-  // Personal info
-  $$("[data-bind]").forEach(el => { const v = DATA.person[el.dataset.bind]; if (v) el.textContent = v; });
-  $("#year").textContent = new Date().getFullYear();
-
-  // Social links
-  const links = DATA.socialLinks;
-  $$("[data-social=primary]").forEach(el => {
-    el.innerHTML = links.filter(l => l.primary).map(l => ext(l.url, l.label, "sl", `${l.label} profile of ${DATA.person.name}`)).join("") +
-      `<a class="download-icon" href="#" id="print-link" title="Download Resume" aria-label="Download Resume"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" /></svg></a>`;
-  });
-  $$("[data-social=subtle]").forEach(el => el.innerHTML = links.filter(l => !l.primary).map(l => `My Hobbies: ${ext(l.url, l.label, "", `${l.label} gallery`)}`).join(" "));
-  $("#print-link").addEventListener("click", event => { event.preventDefault(); window.print(); });
-
-  $$("[data-social=big]").forEach(el => {
-    el.innerHTML = links.filter(l => l.primary).map((l, i) => ext(l.url, l.label, "btn" + (i ? "" : " primary"), `${l.label} profile of ${DATA.person.name}`)).join("") +
-      (DATA.person.email ? `<a class="btn" href="mailto:${esc(DATA.person.email)}">Email me</a>` : "");
-    /* Email slot: see DATA.person.email */
-  });
-
-  // Projects
-  const card = (p, big) => `<article class="project${big ? " featured" : ""} reveal">
-    ${p.visual === "life" ? '<div class="life" id="life" role="img" aria-label="Animated grid showing a cellular automaton"></div>'
-      : p.image ? `<img src="${esc(p.image)}" alt="Preview of ${esc(p.title)}" loading="lazy">` : ""}
-    <div class="pbody">
-      <div>${p.featured ? '<span class="badge">Featured</span>' : ""}${p.status ? `<span class="badge">${esc(p.status)}</span>` : ""}</div>
-      <h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
-      <ul class="tags" aria-label="Technologies">${(p.tech || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-      <div class="row plinks">${p.github ? ext(p.github, "GitHub repository", "sl", `${p.title} GitHub repository`) : ""}${p.demo ? ext(p.demo, "Live demo", "sl", `${p.title} live demo`) : ""}</div>
-    </div></article>`;
-  const feat = DATA.projects.find(p => p.featured) || DATA.projects[0];
-  const rest = DATA.projects.filter(p => p !== feat);
-  $("#projects-out").innerHTML = (feat ? card(feat, true) : "") +
-    (rest.length ? `<div class="more">${rest.map(p => card(p)).join("")}</div>` : "") +
-    '<p class="note reveal">More projects will be added here as I build them.</p>';
-
-  // Skills + learning
-  $("#skills-out").innerHTML = DATA.skills.map(g => `<div class="panel reveal"><h3>${esc(g.group)}</h3><ul>${g.items.map(s => `<li><span>${esc(s.name)}</span>${s.level ? `<em>${esc(s.level)}</em>` : ""}</li>`).join("")}</ul></div>`).join("") +
-    `<div class="panel reveal"><h3>Currently learning</h3><ul>${DATA.learningItems.map(s => `<li><span><span class="dot" aria-hidden="true"></span>${esc(s.name)}</span><em>${esc(s.note)}</em></li>`).join("")}</ul></div>`;
-
-  // Certifications / achievements (sections stay hidden when empty)
-  const fill = (id, sec, arr, fn) => { if (arr.length) { $(id).innerHTML = arr.map(fn).join(""); $(sec).hidden = false; } };
-  fill("#cert-out", "#certifications", DATA.certifications, c => `<div class="entry reveal">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)} certificate" loading="lazy" style="max-width:240px;border-radius:8px;margin-bottom:8px">` : ""}<h3>${esc(c.name)}</h3><p>${esc(c.issuer)}${c.date ? ", " + esc(c.date) : ""}</p>${c.url ? ext(c.url, "View credential", "", `${c.name} credential`) : ""}</div>`);
-  fill("#ach-out", "#achievements", DATA.achievements, a => `<div class="entry reveal"><h3>${esc(a.title)}</h3>${a.date ? `<p>${esc(a.date)}</p>` : ""}<p>${esc(a.description)}</p>${a.link ? ext(a.link, "Learn more", "", a.title) : ""}</div>`);
-
-  // Scroll reveal
-  const items = $$(".reveal");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-    items.forEach(i => io.observe(i));
-  } else items.forEach(i => i.classList.add("in"));
-
-  // Active nav link
-  const navLinks = $$("nav a");
-  const setActive = id => navLinks.forEach(a => a.setAttribute("aria-current", a.hash === "#" + id ? "true" : "false"));
-  if ("IntersectionObserver" in window) {
-    const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: "-45% 0px -50% 0px" });
-    $$("header[id], section[id]").forEach(s => so.observe(s));
-  }
-
-  // Game of Life preview: a tiny wrapping grid that steps slowly, only while visible
-  const box = $("#life");
-  if (box) {
-    const R = 10, C = 18; let g, gen = 0, timer;
-    box.innerHTML = "<i></i>".repeat(R * C);
-    const cells = $$("i", box);
-    const seed = () => {
-      g = Array.from({ length: R }, () => Array(C).fill(0));
-      [[1,2],[2,3],[3,1],[3,2],[3,3],[6,11],[6,12],[6,13],[2,13],[2,14],[3,13],[3,14]].forEach(([r, c]) => g[r][c] = 1);
-      gen = 0;
-    };
-    const draw = () => g.forEach((row, r) => row.forEach((v, c) => cells[r * C + c].classList.toggle("on", !!v)));
-    const step = () => {
-      g = g.map((row, r) => row.map((v, c) => {
-        let n = 0;
-        for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) if (i || j) n += g[(r + i + R) % R][(c + j + C) % C];
-        return n === 3 || (v && n === 2) ? 1 : 0;
-      }));
-      if (++gen > 90) seed();
-      draw();
-    };
-    seed(); draw();
-    if (!reduce && "IntersectionObserver" in window)
-      new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(step, 700); }).observe(box);
-  }
-})();
-</script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/home.js"></script>
 </body>
 </html>

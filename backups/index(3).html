@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<!--
+  MAINTENANCE GUIDE (read me first)
+  All editable content lives in ONE place: the `DATA` object at the top of the <script> at the bottom of this file.
+    DATA.person         name, headline, intro, email (empty = hidden)
+    DATA.socialLinks    GitHub / LinkedIn (primary) and VSCO (primary:false = footer only)
+    DATA.projects       add an object to add a project (first featured:true one becomes the large card)
+    DATA.skills         groups of skills; `level` is optional text such as "Intermediate"
+    DATA.learningItems  what you are exploring now
+    DATA.certifications / DATA.achievements   empty arrays hide those sections automatically
+  Static text (About, Education) is plain HTML further down, marked with "UPDATE HERE" comments.
+  Print/resume styling is the @media print block in the <style> tag.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vilohit Pandey — AIML Student & Developer</title>
+<meta name="description" content="Vilohit Pandey is a first-year AIML student at PES University, Bengaluru, exploring programming through Python, NumPy and personal projects.">
+<meta name="theme-color" content="#0B1220">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Vilohit Pandey | Portfolio">
+<meta property="og:description" content="First-year AIML student exploring the world of technology.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1220'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%2322D3EE'%3EVP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0B1220; --bg2:#111C2E; --card:#142238; --line:rgba(148,163,184,.16);
+  --acc:#22D3EE; --acc2:#67E8F9; --text:#F1F5F9; --muted:#94A3B8;
+  --font-head:"Sora",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px; --gap:24px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--bg)}
+body{font:400 1rem/1.7 var(--font-body);color:var(--text);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1040px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:12px;top:-60px;background:var(--acc);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:100;font-weight:600}
+.skip:focus{top:12px}
+h1,h2,h3{font-family:var(--font-head);line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.4vw,2.1rem);font-weight:600}
+h3{font-size:1.1rem;font-weight:600}
+p{color:var(--muted)}
+section{padding:96px 0}
+.alt{background:var(--bg2)}
+.sec-head{margin-bottom:40px;padding-left:16px;border-left:3px solid var(--acc)}
+.sec-head p{margin-top:6px}
+
+/* Navigation: floating pill */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;max-width:calc(100vw - 20px);background:rgba(17,28,46,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:5px}
+nav ul{display:flex;gap:2px;list-style:none;padding:0;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a{display:block;padding:7px 15px;border-radius:999px;font-size:.875rem;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .25s,background .25s}
+nav a:hover{color:var(--text)}
+nav a[aria-current="true"]{color:var(--bg);background:var(--acc)}
+
+/* Buttons and links */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-family:inherit;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s}
+.btn:hover{border-color:var(--acc);color:var(--acc2);transform:translateY(-2px)}
+.btn.primary{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.btn.primary:hover{background:var(--acc2);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;position:relative;background:radial-gradient(circle at 1px 1px,rgba(148,163,184,.13) 1px,transparent 0) 0 0/28px 28px}
+.hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:48px}
+.hero-text{max-width:640px}
+.hero-text>*{animation:rise .8s var(--ease) both}
+.hero-text>:nth-child(2){animation-delay:.1s}.hero-text>:nth-child(3){animation-delay:.2s}.hero-text>:nth-child(4){animation-delay:.3s}.hero-text>:nth-child(5){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.hello{color:var(--acc);font-weight:500;margin-bottom:10px}
+.hero h1{font-size:clamp(2.6rem,7.5vw,4.8rem);font-weight:700}
+.hero .headline{font-family:var(--font-head);font-size:clamp(1.3rem,3vw,1.9rem);color:var(--acc2);margin:14px 0 18px;font-weight:500}
+.hero .intro{font-size:1.1rem;max-width:520px;margin-bottom:30px}
+.hero .row+.row{margin-top:14px}
+.sl{color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .25s,border-color .25s}
+.sl:hover{color:var(--acc2);border-color:var(--acc)}
+.sl-row{display:flex;align-items:center;gap:22px;margin-top:22px}
+.download-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:var(--muted);opacity:.78;transition:color .25s,opacity .25s,transform .25s}
+.download-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.download-icon:hover{color:var(--acc2);opacity:1;transform:translateY(-1px)}
+/* Optional portrait: see the commented block in the hero HTML */
+.portrait{flex:0 0 260px}.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);border:1px solid var(--line)}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:22px;height:36px;border:2px solid var(--line);border-radius:12px}
+.scroll::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--acc);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{50%{transform:translateY(9px);opacity:.3}}
+
+/* About */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
+.about p+p{margin-top:16px}
+.about p{font-size:1.05rem}
+.enjoy{list-style:none;padding:0;display:grid;gap:10px;align-content:start}
+.enjoy li{padding:14px 18px;background:var(--card);border-radius:var(--r);border:1px solid var(--line);font-weight:500}
+
+/* Projects */
+.project{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),border-color .3s}
+.project:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.45)}
+.project img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pbody{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pbody p{font-size:.98rem}
+.badge{display:inline-block;font-size:.78rem;font-weight:600;color:var(--acc2);border:1px solid rgba(103,232,249,.35);padding:2px 10px;border-radius:999px;margin-right:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.tags li{font-size:.82rem;padding:3px 12px;background:rgba(34,211,238,.1);color:var(--acc2);border-radius:999px}
+.featured{display:grid;grid-template-columns:1.1fr 1fr}
+.featured .pbody{padding:34px;justify-content:center}
+.featured h3{font-size:1.6rem}
+.life{display:grid;grid-template-columns:repeat(18,1fr);grid-template-rows:repeat(10,1fr);gap:4px;padding:26px;background:var(--bg2);align-content:center;min-height:260px}
+.life i{border-radius:3px;background:rgba(148,163,184,.1);transition:background .5s,box-shadow .5s}
+.life i.on{background:var(--acc);box-shadow:0 0 8px rgba(34,211,238,.35)}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:var(--gap);margin-top:var(--gap)}
+.note{margin-top:22px;font-size:.95rem}
+.plinks{margin-top:auto;padding-top:6px}
+
+/* Skills, learning, education, lists */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--gap)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.panel h3{margin-bottom:14px}
+.panel ul{list-style:none;padding:0}
+.panel li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-weight:500}
+.panel li:first-child{border-top:0}
+.panel em{font-style:normal;color:var(--muted);font-weight:400}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:10px}
+.edu{border-left:3px solid var(--acc);padding-left:22px}
+.edu h3{font-size:1.4rem}.edu p{margin-top:4px}
+.entry{padding:18px 0;border-top:1px solid var(--line)}
+.entry:first-child{border-top:0}.entry p{font-size:.95rem}
+.entry a{color:var(--acc2);font-size:.95rem}
+
+/* Contact and footer */
+.contact{text-align:center}
+.contact .sec-head{border:0;padding:0}
+.contact .row{justify-content:center;margin-top:28px}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:.9rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a:hover{color:var(--acc2)}
+
+/* Scroll reveal: only hidden when JS is running, so no-JS visitors see everything */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:760px){
+  section{padding:72px 0}
+  .about,.featured{grid-template-columns:1fr}
+  .hero .wrap{flex-direction:column;align-items:flex-start}
+  .portrait{flex-basis:auto;max-width:220px}
+  .life{min-height:0;padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* ===== UPDATE HERE: PRINTABLE RESUME =====
+   "Download Resume" calls window.print(). This block turns the page into a plain, one-column resume.
+   To hide something when printing, add its selector to the display:none list.
+   To show extra detail only on paper, give it class "print-only" (hidden on screen, visible in print). */
+.print-only{display:none}
+@media print{
+  @page{margin:16mm}
+  *{animation:none!important;transition:none!important;box-shadow:none!important}
+  html,body{background:#fff!important;color:#000!important;font-size:10.5pt;line-height:1.45}
+  nav,.scroll,.life,.btn,.skip,#contact,footer,.hero .row,.portrait,noscript{display:none!important}
+  .print-only{display:block}
+  .reveal,.js .reveal{opacity:1!important;transform:none!important}
+  section,.hero{padding:12px 0!important;min-height:0;background:none!important}
+  .hero .wrap{display:block}
+  .hero h1{font-size:26pt}
+  .hero .headline,.hello{display:none}
+  h1,h2,h3,.hero .intro,p,li,em,a{color:#000!important}
+  h2{font-size:13pt;border-bottom:1px solid #000;padding-bottom:3px;margin-bottom:8px}
+  h2,h3{break-after:avoid}
+  .project,.panel,.entry,.edu{break-inside:avoid;background:none;border:0;border-radius:0;padding:0;margin-bottom:8px;display:block}
+  .sec-head{border:0;padding:0;margin-bottom:8px}.sec-head p{display:none}
+  .pbody{padding:0}.featured .pbody{padding:0}
+  .about,.cols,.more{display:block}
+  .enjoy{display:none}
+  .tags li{background:none;border:1px solid #666;color:#000;padding:0 8px}
+  .sl-row{margin-top:6px}.sl{border:0}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
+}
+
+/* ===== POLISH PASS: visual depth, hero composition and interaction ===== */
+:root{--acc:#38d9f2;--acc2:#8cecff;--line:rgba(148,163,184,.14);--card:#111f33}
+body{background:radial-gradient(ellipse at 78% 8%,rgba(34,211,238,.075),transparent 34%),var(--bg)}
+::selection{background:rgba(56,217,242,.28);color:#fff}
+.reading-progress{position:fixed;inset:0 0 auto;height:2px;z-index:100;background:transparent;pointer-events:none}
+.reading-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--acc),#a78bfa);box-shadow:0 0 12px rgba(56,217,242,.65)}
+nav{box-shadow:0 12px 40px rgba(0,0,0,.22);background:rgba(11,18,32,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav a{font-size:.82rem;letter-spacing:.01em}
+.hero{isolation:isolate;overflow:hidden;background:radial-gradient(circle at 1px 1px,rgba(148,163,184,.11) 1px,transparent 0) 0 0/30px 30px}
+.hero:before{content:"";position:absolute;width:520px;height:520px;right:-170px;top:8%;border-radius:50%;background:rgba(34,211,238,.07);filter:blur(90px);z-index:-1;pointer-events:none}
+.hero .wrap{gap:clamp(30px,5vw,76px)}
+.hero-text{position:relative;z-index:2}
+.hello{display:flex;align-items:center;gap:10px;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}
+.hello:before{content:"";width:24px;height:1px;background:var(--acc)}
+.hero h1{letter-spacing:-.065em;line-height:1.04}
+.hero .headline{letter-spacing:-.035em}
+.hero .intro{line-height:1.85}
+.btn{padding:12px 22px}
+.btn.primary{box-shadow:0 8px 28px rgba(34,211,238,.16)}
+.btn.primary:hover{box-shadow:0 12px 34px rgba(34,211,238,.24)}
+.hero-visual{position:relative;flex:0 1 390px;min-width:300px;margin:18px 10px 0 0;border:1px solid rgba(148,163,184,.2);border-radius:18px;background:linear-gradient(145deg,rgba(20,34,56,.96),rgba(10,19,34,.96));box-shadow:0 30px 90px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.04);transform:rotate(1.5deg);transition:transform .5s var(--ease),border-color .5s}
+.hero-visual:hover{transform:rotate(0) translateY(-5px);border-color:rgba(56,217,242,.4)}
+.visual-top{height:46px;display:flex;align-items:center;gap:12px;padding:0 17px;border-bottom:1px solid var(--line);font:500 .72rem var(--font-body);color:var(--muted)}
+.window-dots{display:flex;gap:5px}.window-dots i{width:7px;height:7px;border-radius:50%;background:#64748b}.window-dots i:nth-child(1){background:#fb7185}.window-dots i:nth-child(2){background:#fbbf24}.window-dots i:nth-child(3){background:#34d399}
+.visual-index{margin-left:auto;color:#64748b;font-variant-numeric:tabular-nums}
+.visual-content{padding:28px 25px 20px;font:500 .88rem/2.05 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
+.visual-content p{color:#dbeafe}.code-muted{color:#64748b!important}.code-purple{color:#c4b5fd}.code-blue{color:#93c5fd}.code-cyan{color:#67e8f9}.code-green{color:#86efac}.code-indent{padding-left:22px}.visual-divider{height:1px;background:var(--line);margin:22px 0 14px}
+.visual-bottom{display:flex;justify-content:space-between;align-items:center;color:#9ca3af;font:500 .72rem var(--font-body)}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:7px;box-shadow:0 0 10px rgba(74,222,128,.5)}
+.visual-bracket{font:600 1.1rem ui-monospace,monospace;color:var(--acc)}
+.float-chip{position:absolute;padding:9px 13px;border:1px solid rgba(148,163,184,.2);border-radius:11px;background:rgba(17,28,46,.94);box-shadow:0 12px 30px rgba(0,0,0,.25);font-size:.76rem;font-weight:600;color:#dbeafe;animation:float 5s ease-in-out infinite}
+.chip-mark{color:var(--acc);margin-right:5px}.chip-one{top:25%;right:-25px}.chip-two{bottom:13%;left:-25px;animation-delay:-2.3s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+section{position:relative}
+.sec-head{position:relative;border-left-width:2px;padding-left:18px}
+.sec-head h2{letter-spacing:-.045em}
+.sec-head p{font-size:.94rem}
+.alt{background:linear-gradient(180deg,rgba(17,28,46,.92),rgba(17,28,46,.72))}
+.about{align-items:center}
+.enjoy li{background:linear-gradient(120deg,rgba(20,34,56,.95),rgba(17,31,51,.8));transition:transform .25s,border-color .25s}
+.enjoy li:hover{transform:translateX(5px);border-color:rgba(56,217,242,.35)}
+.project{box-shadow:0 18px 50px rgba(0,0,0,.13)}
+.featured{min-height:310px}
+.featured .life{min-height:310px}
+.life{background:radial-gradient(ellipse at center,rgba(34,211,238,.055),transparent 70%),#0e192a}
+.panel{background:linear-gradient(145deg,rgba(20,34,56,.94),rgba(15,27,45,.94));transition:transform .3s var(--ease),border-color .3s}
+.panel:hover{transform:translateY(-3px);border-color:rgba(56,217,242,.3)}
+.panel li{font-size:.94rem}
+.edu{position:relative}.edu:before{content:"";position:absolute;left:-29px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px rgba(56,217,242,.1)}
+.contact{overflow:hidden}.contact:before{content:"";position:absolute;left:50%;top:15%;width:440px;height:260px;transform:translateX(-50%);background:rgba(34,211,238,.06);filter:blur(85px);pointer-events:none}
+.contact .wrap{position:relative}
+footer{background:rgba(7,13,24,.35)}
+@media(max-width:900px){.hero-visual{flex-basis:340px;min-width:270px}.hero .wrap{gap:28px}.visual-content{padding-inline:19px;font-size:.8rem}}
+@media(max-width:760px){.hero{padding-top:130px}.hero .wrap{gap:48px}.hero-visual{align-self:center;width:min(100%,390px);min-width:0;flex-basis:auto;margin:0 12px 20px 0}.chip-one{right:-12px}.chip-two{left:-12px}.hero-text{max-width:100%}.scroll{display:none}nav{top:10px}nav a{padding:7px 11px}}
+@media(max-width:390px){.visual-content{font-size:.72rem;padding-inline:14px}.hero h1{font-size:2.55rem}}
+@media(prefers-reduced-motion:reduce){.float-chip{animation:none}.hero-visual{transform:none}}
+@media print{.reading-progress,.hero-visual{display:none!important}}
+
+
+/* Hero entrance: name and links drop in, then settle into their normal clickable positions. */
+@keyframes drop-land {
+  0%   { opacity: 0; transform: translate3d(0,-115vh,0) rotate(-7deg); }
+  62%  { opacity: 1; transform: translate3d(0,18px,0) rotate(2deg); }
+  78%  { transform: translate3d(0,-9px,0) rotate(-1deg); }
+  91%  { transform: translate3d(0,4px,0) rotate(.35deg); }
+  100% { opacity: 1; transform: translate3d(0,0,0) rotate(0); }
+}
+.hero-text h1,
+.hero-text > .row .btn,
+.hero-text .sl-row > a {
+  opacity: 0;
+  animation: drop-land 1.15s cubic-bezier(.2,.8,.25,1) both;
+  will-change: transform, opacity;
+}
+.hero-text h1 { animation-delay: .12s; }
+.hero-text > .row .btn { animation-delay: .42s; }
+.hero-text .sl-row > a:nth-child(1) { animation-delay: .60s; }
+.hero-text .sl-row > a:nth-child(2) { animation-delay: .76s; }
+.hero-text .sl-row > a:nth-child(3) { animation-delay: .92s; }
+.hero-text .sl-row > a:nth-child(4) { animation-delay: 1.08s; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-text h1,
+  .hero-text > .row .btn,
+  .hero-text .sl-row > a {
+    opacity: 1;
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}
+@media print {
+  .hero-text h1,
+  .hero-text > .row .btn,
+  .hero-text .sl-row > a {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Name animation: letters drop in random order, a stickman tidies them into place (script at the bottom). */
+.hero-text h1{opacity:1;animation:none;will-change:auto;position:relative}
+.nm-pre .hero-text h1{visibility:hidden}
+.nm-w{display:inline-block;white-space:nowrap}
+.nm-l{display:inline-block;will-change:transform}
+.nm-probe{display:inline-block;width:0;height:0}
+.nm-man{position:absolute;left:0;top:0;z-index:30;color:var(--acc);pointer-events:none}
+.nm-man svg{display:block;overflow:visible}
+.nm-man line{stroke:currentColor;stroke-width:5;stroke-linecap:round}
+.nm-man circle,.nm-man path,.nm-man polygon{fill:currentColor;stroke:none}
+.nm-man .str{stroke-width:1.4}
+</style>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Main">
+  <ul>
+    <li><a href="#top">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+<!-- UPDATE HERE: PERSONAL INFORMATION (name, headline and intro are set from DATA.person in the script) -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="hello">Hi, I'm</p>
+      <h1 data-bind="name">Vilohit Pandey</h1>
+      <p class="headline" data-bind="headline">Learning. Experimenting. Creating.</p>
+      <p class="intro" data-bind="intro">First-year AIML student exploring the world of technology.</p>
+      <div class="row">
+        <a class="btn primary" href="#projects">Explore projects</a>
+      </div>
+      <div class="sl-row" data-social="primary"></div>
+    </div>
+    <aside class="hero-visual" aria-label="A snapshot of my development interests">
+      <div class="visual-top"><span class="window-dots"><i></i><i></i><i></i></span><span>currently.txt</span><span class="visual-index">01 / 03</span></div>
+      <div class="visual-content">
+        <p class="code-muted">// a little about what I do</p>
+        <p class="code-line"><span class="code-purple">const</span> <span class="code-blue">developer</span> = {</p>
+        <p class="code-indent"><span class="code-cyan">focus</span>: <span class="code-green">"AIML"</span>,</p>
+        <p class="code-indent"><span class="code-cyan">tools</span>: [<span class="code-green">"Python"</span>, <span class="code-green">"NumPy"</span>],</p>
+        <p class="code-indent"><span class="code-cyan">mindset</span>: <span class="code-green">"learn by making"</span></p>
+        <p class="code-line">};</p>
+        <div class="visual-divider"></div>
+        <div class="visual-bottom"><span><i class="status-dot"></i> Exploring and building</span><span class="visual-bracket">{ }</span></div>
+      </div>
+      <div class="float-chip chip-one"><span class="chip-mark">⌘</span> Python</div>
+      <div class="float-chip chip-two"><span class="chip-mark">▦</span> NumPy</div>
+    </aside>
+    <!-- OPTIONAL PHOTO: to show a professional photo, delete these comment markers, add the image file next to
+         index.html and set src and alt. The layout already makes room for it.
+    <figure class="portrait"><img src="photo.jpg" alt="Portrait of Vilohit Pandey" width="520" height="650"></figure>
+    -->
+  </div>
+  <a class="scroll" href="#about" aria-label="Scroll to About section"></a>
+</header>
+
+<!-- UPDATE HERE: ABOUT TEXT -->
+<section id="about" class="alt" aria-labelledby="about-h">
+  <div class="wrap about reveal">
+    <div>
+      <div class="sec-head"><h2 id="about-h">About me</h2></div>
+      <p>I enjoy coding because I enjoy creating things. My favourite part is the moment an idea turns into something real that works and is actually useful.</p>
+      <p>I'm a first-year B.Tech student in Artificial Intelligence and Machine Learning at PES University in Bengaluru. I'm exploring programming and technology, building projects, and picking up new tools as I go.</p>
+    </div>
+    <ul class="enjoy" aria-label="What I enjoy">
+      <li>Creating things through code</li>
+      <li>Turning ideas into useful projects</li>
+      <li>Learning through experimentation</li>
+      <li>Exploring technology</li>
+    </ul>
+  </div>
+</section>
+
+<!-- UPDATE HERE: PROJECTS (data lives in DATA.projects) -->
+<section id="projects" aria-labelledby="projects-h">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 id="projects-h">Projects</h2><p>Things I've built.</p></div>
+    <div id="projects-out"><noscript><p>Projects need JavaScript. See them on <a class="sl" href="https://github.com/Vodh">GitHub</a>.</p></noscript></div>
+  </div>
+</section>
+
+<!-- UPDATE HERE: SKILLS and CURRENTLY LEARNING (data lives in DATA.skills and DATA.learningItems) -->
+<section id="skills" class="alt" aria-labelledby="skills-h">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 id="skills-h">Skills</h2><p>What I work with, and what I'm learning next.</p></div>
+    <div class="cols" id="skills-out"></div>
+  </div>
+</section>
+
+<!-- UPDATE HERE: EDUCATION -->
+<section id="education" aria-labelledby="edu-h">
+  <div class="wrap reveal">
+    <div class="sec-head"><h2 id="edu-h">Education</h2></div>
+    <div class="edu">
+      <h3>PES University</h3>
+      <p>RR Campus, Bengaluru, India</p>
+      <p>B.Tech in Artificial Intelligence and Machine Learning, First Year</p>
+    </div>
+  </div>
+</section>
+
+<!-- UPDATE HERE: CERTIFICATIONS (hidden while DATA.certifications is empty) -->
+<section id="certifications" class="alt" aria-labelledby="cert-h" hidden>
+  <div class="wrap"><div class="sec-head reveal"><h2 id="cert-h">Certifications</h2></div><div id="cert-out"></div></div>
+</section>
+
+<!-- UPDATE HERE: ACHIEVEMENTS (hidden while DATA.achievements is empty) -->
+<section id="achievements" aria-labelledby="ach-h" hidden>
+  <div class="wrap"><div class="sec-head reveal"><h2 id="ach-h">Achievements</h2></div><div id="ach-out"></div></div>
+</section>
+
+<!-- UPDATE HERE: SOCIAL LINKS and EMAIL (data lives in DATA.socialLinks and DATA.person.email) -->
+<section id="contact" class="alt contact" aria-labelledby="contact-h">
+  <div class="wrap reveal">
+    <div class="sec-head"><h2 id="contact-h">Get in touch</h2><p>The best way to reach me is through GitHub or LinkedIn.</p></div>
+    <div class="row" data-social="big"></div>
+    <noscript><p class="note"><a class="sl" href="https://github.com/Vodh">GitHub</a> &nbsp; <a class="sl" href="https://www.linkedin.com/in/vilohitp/">LinkedIn</a></p></noscript>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> <span data-bind="name">Vilohit Pandey</span></span>
+    <span data-social="subtle"></span>
+  </div>
+</footer>
+
+<!-- Print resume extra: text shown only on paper. Edit freely. -->
+<div class="wrap print-only"><p>Printed from this portfolio website.</p></div>
+
+<script>
+/* ===== DATA: edit content here. Rendering code is further below. ===== */
+const DATA = {
+  /* UPDATE HERE: PERSONAL INFORMATION */
+  person: {
+    name: "Vilohit Pandey",
+    headline: "Learning. Experimenting. Creating.",
+    intro: "First-year AIML student exploring the world of technology.",
+    email: "" // add an address here (e.g. "name@example.com") and a button appears in Contact
+  },
+  /* UPDATE HERE: SOCIAL LINKS (primary:true = prominent, false = subtle footer link) */
+  socialLinks: [
+    { label: "GitHub",   url: "https://github.com/Vodh", primary: true },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/vilohitp/", primary: true },
+    { label: "VSCO",     url: "https://vsco.co/vilohitp/gallery", primary: false }
+  ],
+  /* UPDATE HERE: PROJECTS
+     Fields: title, description, tech[], github, demo (optional), featured, status ("Completed" / "Ongoing" / ""), image (optional path),
+     visual ("life" shows the animated grid instead of an image). */
+  projects: [
+    {
+      title: "Conway's Game of Life",
+      description: "A Python implementation of Conway's Game of Life, a cellular automaton where simple rules produce complex patterns and behaviour. Developed independently.",
+      tech: ["Python", "NumPy"],
+      github: "https://github.com/Vodh/numpy-conways-game-of-life",
+      demo: "",
+      featured: true,
+      status: "", // set to "Completed" or "Ongoing" when you decide
+      image: "",
+      visual: "life"
+    }
+  ],
+  /* UPDATE HERE: SKILLS (level is optional) */
+  skills: [
+    { group: "Languages", items: [{ name: "Python", level: "Intermediate" }, { name: "C", level: "Basic" }] },
+    { group: "Libraries", items: [{ name: "NumPy" }] }
+  ],
+  learningItems: [
+    { name: "Matplotlib", note: "Getting started" }
+  ],
+  /* UPDATE HERE: CERTIFICATIONS  { name, issuer, date, url, image } */
+  certifications: [],
+  /* UPDATE HERE: ACHIEVEMENTS    { title, description, date, link } */
+  achievements: []
+};
+
+/* ===== RENDERING: usually no edits needed below ===== */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js");
+
+  const ext = (url, text, cls = "sl", label = "") =>
+    `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label || text)} (opens in a new tab)">${esc(text)}</a>`;
+
+  // Personal info
+  $$("[data-bind]").forEach(el => { const v = DATA.person[el.dataset.bind]; if (v) el.textContent = v; });
+  $("#year").textContent = new Date().getFullYear();
+
+  // Social links
+  const links = DATA.socialLinks;
+  $$("[data-social=primary]").forEach(el => {
+    el.innerHTML = links.filter(l => l.primary).map(l => ext(l.url, l.label, "sl", `${l.label} profile of ${DATA.person.name}`)).join("") +
+      `<a class="download-icon" href="#" id="print-link" title="Download Resume" aria-label="Download Resume"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" /></svg></a>`;
+  });
+  $$("[data-social=subtle]").forEach(el => el.innerHTML = links.filter(l => !l.primary).map(l => `My Hobbies : ${ext(l.url, l.label, "", `${l.label} gallery`)}`).join(" "));
+  $("#print-link").addEventListener("click", event => { event.preventDefault(); window.print(); });
+
+  $$("[data-social=big]").forEach(el => {
+    el.innerHTML = links.filter(l => l.primary).map((l, i) => ext(l.url, l.label, "btn" + (i ? "" : " primary"), `${l.label} profile of ${DATA.person.name}`)).join("") +
+      (DATA.person.email ? `<a class="btn" href="mailto:${esc(DATA.person.email)}">Email me</a>` : "");
+    /* Email slot: see DATA.person.email */
+  });
+
+  // Projects
+  const card = (p, big) => `<article class="project${big ? " featured" : ""} reveal">
+    ${p.visual === "life" ? '<div class="life" id="life" role="img" aria-label="Animated grid showing a cellular automaton"></div>'
+      : p.image ? `<img src="${esc(p.image)}" alt="Preview of ${esc(p.title)}" loading="lazy">` : ""}
+    <div class="pbody">
+      <div>${p.featured ? '<span class="badge">Featured</span>' : ""}${p.status ? `<span class="badge">${esc(p.status)}</span>` : ""}</div>
+      <h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
+      <ul class="tags" aria-label="Technologies">${(p.tech || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      <div class="row plinks">${p.github ? ext(p.github, "GitHub repository", "sl", `${p.title} GitHub repository`) : ""}${p.demo ? ext(p.demo, "Live demo", "sl", `${p.title} live demo`) : ""}</div>
+    </div></article>`;
+  const feat = DATA.projects.find(p => p.featured) || DATA.projects[0];
+  const rest = DATA.projects.filter(p => p !== feat);
+  $("#projects-out").innerHTML = (feat ? card(feat, true) : "") +
+    (rest.length ? `<div class="more">${rest.map(p => card(p)).join("")}</div>` : "") +
+    '<p class="note reveal">More projects will be added here as I build them.</p>';
+
+  // Skills + learning
+  $("#skills-out").innerHTML = DATA.skills.map(g => `<div class="panel reveal"><h3>${esc(g.group)}</h3><ul>${g.items.map(s => `<li><span>${esc(s.name)}</span>${s.level ? `<em>${esc(s.level)}</em>` : ""}</li>`).join("")}</ul></div>`).join("") +
+    `<div class="panel reveal"><h3>Currently learning</h3><ul>${DATA.learningItems.map(s => `<li><span><span class="dot" aria-hidden="true"></span>${esc(s.name)}</span><em>${esc(s.note)}</em></li>`).join("")}</ul></div>`;
+
+  // Certifications / achievements (sections stay hidden when empty)
+  const fill = (id, sec, arr, fn) => { if (arr.length) { $(id).innerHTML = arr.map(fn).join(""); $(sec).hidden = false; } };
+  fill("#cert-out", "#certifications", DATA.certifications, c => `<div class="entry reveal">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.name)} certificate" loading="lazy" style="max-width:240px;border-radius:8px;margin-bottom:8px">` : ""}<h3>${esc(c.name)}</h3><p>${esc(c.issuer)}${c.date ? ", " + esc(c.date) : ""}</p>${c.url ? ext(c.url, "View credential", "", `${c.name} credential`) : ""}</div>`);
+  fill("#ach-out", "#achievements", DATA.achievements, a => `<div class="entry reveal"><h3>${esc(a.title)}</h3>${a.date ? `<p>${esc(a.date)}</p>` : ""}<p>${esc(a.description)}</p>${a.link ? ext(a.link, "Learn more", "", a.title) : ""}</div>`);
+
+  // Scroll reveal
+  const items = $$(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+    items.forEach(i => io.observe(i));
+  } else items.forEach(i => i.classList.add("in"));
+
+  // Reading progress
+  const progress = $("#reading-progress-bar");
+  const updateProgress = () => {
+     const max = document.documentElement.scrollHeight - window.innerHeight;
+     progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+   };
+  updateProgress();
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
+
+  // Active nav link
+  const navLinks = $$("nav a");
+  const setActive = id => navLinks.forEach(a => a.setAttribute("aria-current", a.hash === "#" + id ? "true" : "false"));
+  if ("IntersectionObserver" in window) {
+    const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: "-45% 0px -50% 0px" });
+    $$("header[id], section[id]").forEach(s => so.observe(s));
+  }
+
+  // Game of Life preview: a tiny wrapping grid that steps slowly, only while visible
+  const box = $("#life");
+  if (box) {
+    const R = 10, C = 18; let g, gen = 0, timer;
+    box.innerHTML = "<i></i>".repeat(R * C);
+    const cells = $$("i", box);
+    const seed = () => {
+      g = Array.from({ length: R }, () => Array(C).fill(0));
+      [[1,2],[2,3],[3,1],[3,2],[3,3],[6,11],[6,12],[6,13],[2,13],[2,14],[3,13],[3,14]].forEach(([r, c]) => g[r][c] = 1);
+      gen = 0;
+    };
+    const draw = () => g.forEach((row, r) => row.forEach((v, c) => cells[r * C + c].classList.toggle("on", !!v)));
+    const step = () => {
+      g = g.map((row, r) => row.map((v, c) => {
+        let n = 0;
+        for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) if (i || j) n += g[(r + i + R) % R][(c + j + C) % C];
+        return n === 3 || (v && n === 2) ? 1 : 0;
+      }));
+      if (++gen > 90) seed();
+      draw();
+    };
+    seed(); draw();
+    if (!reduce && "IntersectionObserver" in window)
+      new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(step, 700); }).observe(box);
+  }
+})();
+</script>
+<script>
+/* ===== NAME ANIMATION: the letters fall with V and P landing in each other's place. A stickman parachutes in,
+   swaps them back, climbs the final "y" and hang-glides off the right side of the screen.
+   Click the name (or press Esc) to skip. Skipped entirely for prefers-reduced-motion. */
+(function () {
+  const h1 = document.querySelector(".hero-text h1");
+  if (!h1 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const root = document.documentElement; root.classList.add("nm-pre");
+  let started = false, stop = false;
+  const sleep = ms => new Promise(r => stop ? r() : setTimeout(r, ms));
+  const tween = (ms, fn) => new Promise(res => {
+    if (stop) { fn(1); return res(); }
+    const t0 = performance.now();
+    (function f(n) { if (stop) { fn(1); return res(); } const t = Math.min(1, (n - t0) / ms); fn(t); t < 1 ? requestAnimationFrame(f) : res(); })(t0);
+  });
+
+  async function run() {
+    if (started) return; started = true;
+    const text = h1.textContent.trim();
+    h1.setAttribute("aria-label", text); h1.textContent = "";
+    const letters = [];
+    text.split(" ").forEach((word, wi, arr) => {
+      const w = document.createElement("span"); w.className = "nm-w"; w.setAttribute("aria-hidden", "true");
+      [...word].forEach(ch => { const s = document.createElement("span"); s.className = "nm-l"; s.textContent = ch; s.style.opacity = 0; w.appendChild(s); letters.push(s); });
+      h1.appendChild(w); if (wi < arr.length - 1) h1.appendChild(document.createTextNode(" "));
+    });
+    const probe = document.createElement("span"); probe.className = "nm-probe"; h1.appendChild(probe);
+    root.classList.remove("nm-pre");
+
+    const fs = parseFloat(getComputedStyle(h1).fontSize), hr = h1.getBoundingClientRect(), n = letters.length;
+    const slot = letters.map(l => { const r = l.getBoundingClientRect(); return r.left - hr.left + r.width / 2; });
+    const base = probe.getBoundingClientRect().top - hr.top;
+    const tops = letters.map(l => l.getBoundingClientRect().top);
+    const wrapped = Math.max(...tops) - Math.min(...tops) > fs * .5; // name wrapped onto 2 lines (small phones): no stickman
+    const A = 0, B = text.indexOf(" "), swap = !wrapped && B > 0;     // A = first letter (V), B = first letter of 2nd word (P)
+    const st = letters.map(() => ({ dx: 0, dy: 0, r: 0 }));
+    const apply = i => { const s = st[i]; letters[i].style.transform = `translate(${s.dx}px,${s.dy}px) rotate(${s.r}deg)`; };
+    if (swap) { st[A].dx = slot[B] - slot[A]; st[B].dx = slot[A] - slot[B]; }
+
+    // 1. Letters drop in random order (V and P land in each other's slot)
+    const order = [...Array(n).keys()].sort(() => Math.random() - .5);
+    const drops = order.map((i, k) => {
+      const s = st[i], from = -(hr.top + fs * 2);
+      const a = letters[i].animate([
+        { opacity: 0, transform: `translate(${s.dx}px,${from}px) rotate(${s.r - 40}deg)` },
+        { offset: .6, opacity: 1, transform: `translate(${s.dx}px,10px) rotate(${s.r + 6}deg)` },
+        { offset: .8, transform: `translate(${s.dx}px,-7px) rotate(${s.r}deg)` },
+        { opacity: 1, transform: `translate(${s.dx}px,0) rotate(${s.r}deg)` }
+      ], { duration: 950, delay: 150 + k * 70, fill: "both", easing: "cubic-bezier(.2,.8,.25,1)" });
+      return a.finished.then(() => { letters[i].style.opacity = 1; apply(i); a.cancel(); }).catch(() => {});
+    });
+    const skip = () => { stop = true; h1.getAnimations({ subtree: true }).forEach(a => a.finish()); };
+    h1.addEventListener("click", skip); addEventListener("keydown", e => e.key === "Escape" && skip());
+    await Promise.all(drops);
+
+    if (swap) {
+      // 2. The stickman (SVG; limbs are rotated each frame by pose())
+      const mh = Math.max(46, fs * .85), mw = mh * 40 / 64;
+      const man = document.createElement("div"); man.className = "nm-man";
+      man.innerHTML = `<svg viewBox="0 0 40 64" width="${mw}" height="${mh}" aria-hidden="true"><g class="b">
+        <g class="ch"><path d="M-8 -14Q20 -58 48 -14Q38 -20 28 -14Q20 -20 12 -14Q2 -20 -8 -14Z"/><line class="str" x1="-6" y1="-13" x2="11" y2="4"/><line class="str" x1="46" y1="-13" x2="29" y2="4"/></g>
+        <g class="gl" style="display:none"><polygon points="-16,-4 20,-36 56,-4 20,-12"/><line class="str" x1="6" y1="-9" x2="11" y2="4"/><line class="str" x1="34" y1="-9" x2="29" y2="4"/></g>
+        <g class="ll"><line x1="20" y1="38" x2="20" y2="61"/></g><g class="lr"><line x1="20" y1="38" x2="20" y2="61"/></g>
+        <line x1="20" y1="16" x2="20" y2="40" style="stroke-width:7"/>
+        <g class="al"><line x1="20" y1="20" x2="20" y2="38"/></g><g class="ar"><line x1="20" y1="20" x2="20" y2="38"/></g>
+        <circle cx="20" cy="8" r="7.5"/></g></svg>`;
+      const q = s => man.querySelector(s);
+      const P = { b: q(".b"), ll: q(".ll"), lr: q(".lr"), al: q(".al"), ar: q(".ar") }, ch = q(".ch"), gl = q(".gl");
+      let mx = slot[A], dir = 1, bob = 0, oy = hr.top + base + mh * 2, rot = 0, carry = -1; // oy = height above the ground line
+      const pose = ({ leg = 0, up = 0, sw = 0, sq = 0, ca = 0 }) => {
+        P.ll.setAttribute("transform", `rotate(${leg + 28 * sq} 20 38)`); P.lr.setAttribute("transform", `rotate(${-leg - 28 * sq} 20 38)`);
+        P.al.setAttribute("transform", `rotate(${up * 150 + sw * (1 - up) + ca} 20 20)`); P.ar.setAttribute("transform", `rotate(${-up * 150 - sw * (1 - up) + ca} 20 20)`);
+        P.b.setAttribute("transform", `translate(0 ${3 * sq})`);
+        man.style.transform = `translate(${mx - mw / 2}px,${base - mh * 61 / 64 - bob - oy}px) scaleX(${dir}) rotate(${rot}deg)`;
+      };
+      pose({ up: 1 }); h1.appendChild(man);
+      const follow = ph => { if (carry < 0) return; const s = st[carry]; s.dx = mx - slot[carry]; s.dy = -.9 * mh - bob; s.r = Math.sin(ph) * 4; apply(carry); };
+      const walk = async (to, up) => {
+        const from = mx, d = to - from; if (Math.abs(d) < 2) return; dir = Math.sign(d);
+        await tween(Math.abs(d) / (fs * 10) * 1000, t => {
+          mx = from + d * t; const ph = Math.abs(d) * t / (mh * .55) * Math.PI, s = Math.sin(ph);
+          bob = Math.abs(s) * 2; pose({ leg: 34 * s, sw: 30 * s, up }); follow(ph);
+        });
+        bob = 0;
+      };
+      const grab = async i => {                                          // crouch, then lift the letter overhead
+        const s = st[i], r0 = s.r; carry = i; letters[i].style.zIndex = 5;
+        await tween(150, t => pose({ sq: t }));
+        await tween(250, t => { pose({ sq: 1 - t, up: t }); s.dy = -.9 * mh * t; s.r = r0 * (1 - t); apply(i); });
+      };
+      const setDown = async (i, x) => {
+        const s = st[i];
+        await tween(180, t => { pose({ sq: t * .8, up: 1 - t }); s.dy = -.9 * mh * (1 - t * t); s.r = 0; apply(i); });
+        carry = -1; s.dx = x - slot[i]; s.dy = s.r = 0; apply(i); letters[i].style.zIndex = "";
+        await tween(80, t => pose({ sq: .8 * (1 - t) }));
+      };
+      const fetchTo = async (i, x) => { await walk(slot[i] + st[i].dx, 0); await grab(i); await walk(x, 1); await setDown(i, x); };
+
+      // 3. Parachute down onto the P (which is sitting in V's spot)
+      await sleep(300);
+      const oy0 = oy;
+      await tween(1500, t => {
+        const e = 1 - (1 - t) * (1 - t);
+        oy = oy0 * (1 - e); mx = slot[A] + Math.sin(t * 5) * 10 * (1 - t); rot = Math.sin(t * 5 + 1) * 6 * (1 - t);
+        pose({ up: 1, leg: 10 * Math.sin(t * 6) });
+      });
+      mx = slot[A]; rot = 0; oy = 0;
+      await tween(300, t => { ch.setAttribute("transform", `translate(0 ${-14 * t}) scale(1 ${1 - t})`); pose({ up: 1 - t }); });
+      ch.style.display = "none";
+
+      // 4. Swap V and P using the middle of the name as a parking spot
+      const mid = (slot[A] + slot[B]) / 2;
+      await fetchTo(B, mid);
+      await fetchTo(A, slot[A]);
+      await fetchTo(B, slot[B]);
+
+      // 5. Climb the final letter ("y")
+      const Y = n - 1, yl = slot[Y] - letters[Y].getBoundingClientRect().width / 2, top = fs * .5;
+      await walk(yl - mw * .3, 0); dir = 1;
+      await tween(900, t => { const s = Math.sin(t * Math.PI * 5); oy = top * t; pose({ up: 1, ca: 22 * s, leg: 26 * s }); });
+      const cx = mx;
+      await tween(250, t => { mx = cx + (slot[Y] - cx) * t; pose({ up: 1 - t }); });
+      await tween(160, t => pose({ sq: t }));
+
+      // 6. Jump, pull the glider open, glide out the right side of the screen
+      gl.style.display = ""; const x0 = mx;
+      await tween(380, t => {
+        oy = top + Math.sin(t * Math.PI) * fs * .35; mx = x0 + fs * .5 * t; rot = 4 * t;
+        gl.setAttribute("transform", `translate(20 -4) scale(${t}) translate(-20 4)`); pose({ up: t, sq: Math.max(0, 1 - t * 3) });
+      });
+      const x1 = mx, y1 = oy, far = innerWidth - hr.left + mw * 4;
+      await tween(Math.max(1800, (far - x1) / (fs * 9) * 1000), t => {
+        mx = x1 + (far - x1) * t; oy = y1 * (1 - .5 * t) + Math.sin(t * Math.PI * 2) * fs * .1; rot = 6 + Math.sin(t * Math.PI * 3) * 3;
+        pose({ up: 1, leg: 14 + Math.sin(t * 9) * 4 });
+      });
+      man.remove();
+    }
+    letters.forEach(l => { l.style.transform = ""; l.style.opacity = ""; l.style.zIndex = ""; });
+  }
+  document.fonts.ready.then(run); setTimeout(run, 1800);
+})();
+</script>
+</body>
+</html>
